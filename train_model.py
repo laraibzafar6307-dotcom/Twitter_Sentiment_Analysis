@@ -56,6 +56,36 @@ print(accuracy_score(y_test, y_pred) * 100, "%")
 
 print("\nClassification Report:")
 print(classification_report(y_test, y_pred))
+# Precision, Recall and F1-Score Comparison
+
+report = classification_report(
+    y_test,
+    y_pred,
+    output_dict=True
+)
+
+metrics_df = pd.DataFrame(report).transpose()
+
+metrics_df = metrics_df.loc[
+    ["negative", "neutral", "positive"],
+    ["precision", "recall", "f1-score"]
+]
+
+metrics_df.plot(
+    kind="bar",
+    figsize=(10, 6)
+)
+
+plt.title("Sentiment Classification Performance")
+plt.xlabel("Sentiment Classes")
+plt.ylabel("Score")
+plt.ylim(0, 1)
+plt.xticks(rotation=0)
+plt.legend(title="Evaluation Metrics")
+plt.tight_layout()
+
+plt.savefig("performance_comparison.png")
+plt.show()
 
 # Confusion Matrix
 cm = confusion_matrix(
@@ -85,7 +115,6 @@ plt.ylabel("Actual Sentiment")
 plt.tight_layout()
 
 plt.savefig("confusion_matrix.png")
-plt.show()
 
 # Save Trained Model
 joblib.dump(model, "sentiment_model.pkl")
