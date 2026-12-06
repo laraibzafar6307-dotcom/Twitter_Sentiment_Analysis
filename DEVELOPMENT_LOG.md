@@ -29,33 +29,65 @@ Implemented text cleaning techniques:
 - Used Logistic Regression for classification.
 - Applied an 80/20 train-test split.
 - Used stratified sampling.
+- Used 10,000 maximum TF-IDF features.
+- Applied unigram and bigram feature extraction.
 
 ### Phase 5: Model Experiments
 
-**Experiment 1: Initial Logistic Regression**
-- Accuracy: 78.95%
+Several Logistic Regression configurations were tested and compared.
 
-**Experiment 2: Balanced Logistic Regression**
-- Applied balanced class weights.
-- Accuracy: 76.58%
-- Improved recall for neutral and positive classes.
+| Experiment | Configuration | Accuracy |
+|---|---|---:|
+| 1 | Initial Logistic Regression | 78.95% |
+| 2 | Balanced class weights | 76.58% |
+| 3 | C = 1.0 | 79.60% |
+| 4 | C = 2.0 | 79.97% |
+| 5 | C = 3.0 | 80.21% |
+| 6 | C = 5.0 | 79.84% |
+| 7 | C = 10.0 | 79.25% |
 
-The balanced model was selected to achieve more balanced class-wise performance, despite a decrease in overall accuracy.
+**Final Model Selection:**
+- Selected Logistic Regression with C = 3.0.
+- Class weights: None.
+- Final accuracy: 80.21%.
+- Macro Precision: 78%.
+- Macro Recall: 70%.
+- Macro F1-Score: 73%.
 
-### Phase 6: Application Development
+The C = 3.0 configuration provided the best overall balance among the tested configurations.
+
+**Model Limitation:**
+- Neutral sentiment recall is 55%.
+- Some neutral tweets are incorrectly classified as negative.
+- Further improvements may be explored in future work.
+
+### Phase 6: Model Evaluation
+- Generated a classification report.
+- Evaluated precision, recall, and F1-score.
+- Generated a confusion matrix.
+- Created a performance comparison graph.
+- Tested the model using sample tweets.
+
+### Phase 7: Application Development
 - Developed a Streamlit interface.
 - Added a tweet input field.
 - Integrated the trained model.
 - Added positive, negative, and neutral prediction results.
 
-### Phase 7: GitHub Integration
+### Phase 8: GitHub Integration
 - Initialized a Git repository.
 - Added project files.
 - Connected the local repository to GitHub.
 - Uploaded the project to the remote repository.
+- Added project documentation and evaluation graphs.
 
 ### Current Status
-The project documentation and application are being refined. Further testing and evaluation are planned.
+- Data preprocessing completed.
+- Model training and evaluation completed.
+- Final model selected and saved.
+- Streamlit application developed.
+- README and development documentation updated.
+- Final GitHub synchronization pending.
 
 ## Important Note
 Model accuracy and predictions are based on the Twitter US Airline Sentiment dataset and may not represent sentiment accurately in every real-world situation.

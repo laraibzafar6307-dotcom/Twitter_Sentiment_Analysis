@@ -31,12 +31,17 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 # Create Machine Learning Pipeline
 model = Pipeline([
-    ("tfidf", TfidfVectorizer(max_features=5000)),
+   ("tfidf", TfidfVectorizer(
+    max_features=10000,
+    ngram_range=(1, 2)
+)),
     ("classifier", LogisticRegression(
-        max_iter=1000,
-        solver="lbfgs",
-        class_weight="balanced"
-    ))
+    C=3.0,
+    max_iter=1000,
+    solver="lbfgs",
+    class_weight=None
+))
+    
 ])
 
 # Train Model
