@@ -49,7 +49,26 @@ The project uses:
 ## Model Performance
 The balanced Logistic Regression model achieved:
 
-**Accuracy: 76.58%**
+### Evaluation Metrics
+
+The model was evaluated using the following metrics:
+
+- **Accuracy:** 76.58%
+- **Precision:** Measures how many predicted sentiment labels were correct.
+- **Recall:** Measures how many actual sentiment labels were identified correctly.
+- **F1-Score:** Balances precision and recall.
+
+### Confusion Matrix
+
+The confusion matrix shows the comparison between actual and predicted sentiment classes.
+
+![Confusion Matrix](confusion_matrix.png)
+
+### Performance Comparison
+
+The following graph compares Precision, Recall, and F1-Score across all three sentiment classes.
+
+![Performance Comparison](performance_comparison.png)
 
 ## Application
 A Streamlit web application allows users to enter a tweet and receive a predicted sentiment.
